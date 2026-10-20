@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111936">
+  <meta name="description" content="מעלים מערכת שעות ושיעורי בית, ומקבלים את תאריך ההגשה לפי השיעור הבא.">
+  <title>קלסר — שיעורי הבית שלי</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="ניווט ראשי">
+      <a class="brand" href="#home"><span class="brand-icon">✦</span><span>קלסר<span class="brand-dot">.</span><small>הראש מסודר, הכל מסודר.</small></span></a>
+      <div class="sidebar-label">מרחב הלמידה שלי</div>
+      <nav class="navigation">
+        <button class="nav-button active" data-view="home"><span>⌂</span> לוח הבקרה</button>
+        <button class="nav-button" data-view="schedule"><span>▦</span> מערכת השעות</button>
+        <button class="nav-button" data-view="homework"><span>▤</span> שיעורי הבית <b id="navTaskCount">0</b></button>
+      </nav>
+      <div class="sidebar-note"><span>✨</span><strong>בלי לחץ של הרגע האחרון</strong><p>המשימות והתאריכים נשמרים בדפדפן שלך, בלי לפתוח חשבון.</p></div>
+      <div class="sidebar-bottom">נבנה כדי שהכל יהיה במקום אחד 💜</div>
+    </aside>
+    <main class="main" id="main">
+      <header class="topbar"><div class="breadcrumb">מרחב הלמידה <span>/</span> <strong id="pageTitle">לוח הבקרה</strong></div><div class="top-actions"><div class="today-pill"><span class="online-dot"></span><span id="topDate"></span></div><button class="mobile-menu" id="mobileMenu" aria-label="פתיחת תפריט">☰</button></div></header>
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow">✦ העוזר החכם ללימודים שלך</div><h1>היי! בוא נעשה<br> <em>סדר בשיעורי הבית.</em></h1><p>מצלמים מערכת שעות, מעלים שיעורי בית, ויודעים בדיוק לאיזה יום צריך להגיש כל דבר.</p><button class="button button-white" id="heroAdd">+ הוספת שיעורי בית <span>↖</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-sparkle a1">✦</div><div class="art-sparkle a2">✧</div><div class="art-book"><div class="book-spine"></div><div class="book-content"><div class="book-line wide"></div><div class="book-line"></div><div class="book-check">✓</div><div class="book-line small"></div></div></div><div class="floating-tag">✓ הכול בשליטה</div><div class="bubble-circle"></div></div>
+        </div>
+        <div class="stat-grid"><div class="stat-card"><span class="stat-icon purple">▤</span><span class="stat-label">משימות פתוחות</span><strong id="statOpen">0</strong><small>דברים שנשארו לעשות</small></div><div class="stat-card"><span class="stat-icon orange">◷</span><span class="stat-label">להגשה בקרוב</span><strong id="statSoon">0</strong><small>בשלושת הימים הקרובים</small></div><div class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">משימות שהושלמו</span><strong id="statDone">0</strong><small>כל הכבוד, תמשיך ככה!</small></div></div>
+        <div class="section-header"><div><span class="section-eyebrow">הכי חשוב כרגע</span><h2>מה צריך להגיש? <span class="heading-star">✳</span></h2></div><button class="text-action" id="showAllTasks">כל המשימות ←</button></div>
+        <div id="homeTasks" class="task-list"></div>
+        <div class="quick-grid"><button class="quick-card" id="quickSchedule"><span class="quick-illustration purple">▦</span><span><strong>מעדכנים את המערכת</strong><small>מעלים תמונה או מזינים מקצועות לכל יום</small></span><span class="quick-arrow">←</span></button><button class="quick-card" id="quickHomework"><span class="quick-illustration orange">⌁</span><span><strong>מוסיפים שיעורי בית</strong><small>מעלים צילום והמערכת מציעה מקצוע ותאריך</small></span><span class="quick-arrow">←</span></button></div>
+      </section>
+      <section class="view" id="view-schedule">
+        <div class="page-heading"><span class="section-eyebrow">מתחילים כאן</span><h1>מערכת השעות שלי <span>✦</span></h1><p>צלם את מערכת השעות שלך. ננסה לזהות את המקצועות לפי הימים, ותוכל לתקן אותם לפני השמירה.</p></div>
+        <div class="panel upload-panel"><div class="panel-title"><div><span class="panel-icon purple">▦</span><strong>שלב 1: העלאת מערכת שעות</strong></div><span class="hint">תמונה מהגלריה או צילום מסך</span></div><label for="scheduleFile" class="drop-area" id="scheduleDrop"><span class="drop-symbol">↑</span><strong>לחץ כדי להעלות את מערכת השעות</strong><small>PNG, JPG או צילום מסך • הזיהוי עובד על המכשיר שלך</small><span class="drop-chip">בחירת תמונה</span></label><input type="file" accept="image/*" id="scheduleFile" class="visually-hidden"><div id="scheduleScan" class="scan-status" role="status" aria-live="polite"></div><img id="schedulePreview" class="upload-preview hidden" alt="תצוגת מערכת השעות שהועלתה"></div>
+        <div class="panel edit-panel"><div class="panel-title"><div><span class="panel-icon orange">✎</span><strong>שלב 2: בדיקת המערכת</strong></div><button id="loadDemo" class="text-action">טען מערכת לדוגמה</button></div><p class="panel-explanation">אפשר להזין כמה מקצועות בכל יום, עם פסיק בין המקצועות. מומלץ לבדוק את הזיהוי מהתמונה לפני השמירה.</p><div class="schedule-editor" id="scheduleEditor"></div><div class="panel-footer"><span>💡 אפשר לשנות את המערכת מתי שרוצים.</span><button class="button button-primary" id="saveSchedule">שמור מערכת שעות ✓</button></div></div>
+      </section>
+      <section class="view" id="view-homework">
+        <div class="page-heading"><span class="section-eyebrow">נשאר רק להגיש</span><h1>שיעורי הבית שלי <span>✦</span></h1><p>העלה צילום של שיעורי הבית או כתוב אותם. נחפש את המקצוע ואת תאריך השיעור הקרוב.</p></div>
+        <div class="homework-layout"><div class="panel homework-form"><div class="panel-title"><div><span class="panel-icon purple">+</span><strong>הוספת משימה חדשה</strong></div></div><label for="homeworkFile" class="mini-drop" id="homeworkDrop"><span class="mini-drop-icon">↥</span><span><strong>העלאת תמונת שיעורי בית</strong><small>לחץ לבחירת תמונה • זיהוי טקסט אוטומטי</small></span><span class="mini-drop-plus">+</span></label><input type="file" accept="image/*" id="homeworkFile" class="visually-hidden"><div id="homeworkScan" class="scan-status" role="status" aria-live="polite"></div><label class="field-label" for="taskText">מה צריך לעשות?</label><textarea id="taskText" placeholder="לדוגמה: בעברית — לענות על שאלות 1–5 בעמוד 36" rows="4" maxlength="4000"></textarea><div class="form-row"><div><label class="field-label" for="taskSubject">באיזה מקצוע?</label><select id="taskSubject"><option value="">בחר מקצוע...</option></select></div><div><label class="field-label" for="taskDate">תאריך הגשה (אפשר לשנות)</label><input type="date" id="taskDate"></div></div><div class="suggestion" id="taskSuggestion">✦ אחרי שתבחר מקצוע, נחשב את מועד השיעור הבא.</div><button class="button button-primary button-full" id="saveTask">הוסף לרשימת המשימות ←</button></div><div class="side-info"><div class="info-gradient"><span>🎒</span><h3>איך זה עובד?</h3><div class="how-step"><b>01</b><div><strong>מגדירים מערכת</strong><small>לכל מקצוע בוחרים את הימים שבהם לומדים.</small></div></div><div class="how-step"><b>02</b><div><strong>מוסיפים שיעורי בית</strong><small>מצלמים או מקלידים, ומאשרים את המקצוע.</small></div></div><div class="how-step"><b>03</b><div><strong>יודעים מתי להגיש</strong><small>מועד ההגשה המוצע הוא השיעור הבא במקצוע.</small></div></div></div><div class="privacy-note">🔒 הצילומים מעובדים בדפדפן שלך ואינם נשלחים לשרת. זיהוי אוטומטי מצריך חיבור לאינטרנט כדי לטעון את מנוע הזיהוי.</div></div></div>
+        <div class="section-header task-section-heading"><div><span class="section-eyebrow">כל מה שנותר לעשות</span><h2>המשימות שלי</h2></div><button class="text-action" id="exportCalendar">ייצוא ליומן ↗</button></div><div class="filter-row"><button class="filter active" data-filter="all">הכול</button><button class="filter" data-filter="open">פתוחות</button><button class="filter" data-filter="done">הושלמו</button></div><div id="allTasks" class="task-list"></div>
+      </section>
+      <footer class="app-footer">קלסר ✦ לומדים בראש שקט <span>הנתונים נשמרים רק בדפדפן הנוכחי</span></footer>
+    </main>
+  </div>
+  <nav class="bottom-nav" aria-label="ניווט בנייד"><button class="bottom-link active" data-view="home"><span>⌂</span>הבית</button><button class="bottom-link" data-view="schedule"><span>▦</span>מערכת</button><button class="bottom-link" data-view="homework"><span>▤</span>משימות</button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
