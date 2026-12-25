@@ -2,3 +2,5 @@
 
 .hero{background:#443b9c;border-radius:16px;box-shadow:none}.hero-copy h1{text-wrap:balance;line-height:1.2}.nav-button.active{box-shadow:inset -3px 0 #5144c5}.task-row{border-radius:10px;box-shadow:none}.task-row:focus-within{outline:2px solid #6557c7}.task-description{overflow-wrap:anywhere;line-height:1.55}.task-details{min-width:0}.task-date,.today-pill{font-variant-numeric:tabular-nums}.task-actions button{min-height:40px;min-width:40px}@media(max-width:600px){.task-topline{flex-wrap:wrap}.hero{border-radius:12px}}
 :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #264caa;outline-offset:3px;box-shadow:0 0 0 2px #10161c}
+
+#view-home .hero{background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 32px),#104943;border-bottom:6px solid #edbd61;border-radius:10px}#view-home .hero h1{color:#fff9e6}#view-home .hero p{font-size:15px;color:#e4f6ef;line-height:1.55}#view-home .button-white{background:#ffdc8f;color:#133732}.sidebar .nav-button.active{background:#d9eee7;color:#12483f;box-shadow:inset -4px 0 #145b4e}.today-pill{background:#ecf8ef;color:#154939}
